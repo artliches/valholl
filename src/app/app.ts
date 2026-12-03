@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, ElementRef, OnInit } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { Names } from "./names/names";
 import { Abilities } from "./abilities/abilities";
 import { Job } from "./job/job";
@@ -6,6 +6,7 @@ import { JobObj, StartingEquipmentObj } from '../../public/assets/models/valholl
 import { Equipment } from "./equipment/equipment";
 import { RandomNumber } from './services/random-number';
 import { Intro } from './intro/intro';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-root',
@@ -32,17 +33,26 @@ export class App implements OnInit, AfterViewChecked {
   ];
 
   rerollText: string = '';
-
   currentHeight: number = 0;
+
+  private platformId = inject(PLATFORM_ID);
+
+  isFirefox = isPlatformBrowser(this.platformId) && 
+    navigator.userAgent.toLowerCase().includes('firefox');
 
   ngOnInit(): void {
       this.rerollTexts = this.randomNumberService.shuffle(this.rerollTexts);
       this.rerollText = this.rerollTexts[0];
+
+      if (this.isFirefox) {
+        setTimeout(() => {
+          this.rerollAll();
+        }, 1000);
+      }
   }
 
   ngAfterViewChecked(): void {
-      if (window.self !== window.top) this.getCurrentHeight(); 
-      // this.getCurrentHeight();
+    if (window.self !== window.top) this.getCurrentHeight(); 
   }
 
   getNewJob(currJob: JobObj) {
