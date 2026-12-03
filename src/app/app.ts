@@ -51,7 +51,7 @@ export class App implements OnInit, AfterViewChecked {
       if (this.isFirefox) {
         setTimeout(() => {
           console.log('isFirefox');
-          this.rerollAll();
+          this.getCurrentHeight();
         }, 2000);
         }
     }
@@ -76,6 +76,7 @@ export class App implements OnInit, AfterViewChecked {
     const zerkElement = document.getElementById('zerk-layout');
     zerkElement!.style.height = 'auto';
     this.currentHeight = zerkElement?.scrollHeight ? zerkElement.scrollHeight : this.currentHeight;
+    console.log(this.currentHeight);
 
     window.parent.postMessage({
       height: this.currentHeight,
