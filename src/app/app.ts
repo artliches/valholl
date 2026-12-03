@@ -43,16 +43,18 @@ export class App implements OnInit, AfterViewChecked {
   ngOnInit(): void {
       this.rerollTexts = this.randomNumberService.shuffle(this.rerollTexts);
       this.rerollText = this.rerollTexts[0];
-
-      if (this.isFirefox) {
-        setTimeout(() => {
-          this.rerollAll();
-        }, 1000);
-      }
   }
 
   ngAfterViewChecked(): void {
-    if (window.self !== window.top) this.getCurrentHeight(); 
+    if (window.self !== window.top) {
+      this.getCurrentHeight();
+      if (this.isFirefox) {
+        setTimeout(() => {
+          console.log('isFirefox');
+          this.rerollAll();
+        }, 2000);
+        }
+    }
   }
 
   getNewJob(currJob: JobObj) {
