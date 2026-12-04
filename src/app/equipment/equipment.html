@@ -3,7 +3,7 @@
         <h2 (click)="rerollAll()" class="clickable shake">EQUIPMENT</h2>
     </div>
     <div class="equip-body">
-        <div (click)="rerollPouch()" [innerHTML]="pouchObj.descrip">
+        <div #rerollAllButton (click)="rerollPouch()" [innerHTML]="pouchObj.descrip">
         </div>
         <div class="equip-section">
             <div class="section-title">

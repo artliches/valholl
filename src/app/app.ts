@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, ElementRef, inject, OnInit, PLATFORM_ID, viewChild } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, ElementRef, inject, OnInit, PLATFORM_ID, viewChild } from '@angular/core';
 import { Names } from "./names/names";
 import { Abilities } from "./abilities/abilities";
 import { Job } from "./job/job";
@@ -7,6 +7,7 @@ import { Equipment } from "./equipment/equipment";
 import { RandomNumber } from './services/random-number';
 import { Intro } from './intro/intro';
 import { isPlatformBrowser } from '@angular/common';
+import { interval, takeUntil, timer } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -14,7 +15,7 @@ import { isPlatformBrowser } from '@angular/common';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App implements OnInit, AfterViewChecked {
+export class App implements OnInit, AfterViewChecked, AfterViewInit {
   constructor (
     private elementRef: ElementRef,
     private randomNumberService: RandomNumber
@@ -50,13 +51,22 @@ export class App implements OnInit, AfterViewChecked {
   ngAfterViewChecked(): void {
     if (window.self !== window.top) {
       this.getCurrentHeight();
-      if (this.isFirefox && !this.isRerolled) {
-        setTimeout(() => {
-          this.rerollAllButtonEl().nativeElement.click();
-          this.isRerolled = !this.isRerolled;
-        }, 4600);
-      }
+      // if (this.isFirefox && !this.isRerolled) {
+      //   setTimeout(() => {
+      //       this.rerollAllButtonEl().nativeElement.click();
+      //       this.isRerolled = !this.isRerolled;
+      //   }, 4600);
+      // }
     }
+  }
+
+  ngAfterViewInit(): void {
+            //         interval(1000).pipe(takeUntil(timer(4600))).subscribe({
+            //   next: (count) => {
+            //     console.log(count);
+            //     this.rerollAllButtonEl().nativeElement.click();
+            //   }
+            // });
   }
 
   getNewJob(currJob: JobObj) {

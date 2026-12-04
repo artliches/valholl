@@ -1,14 +1,15 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnChanges, OnInit, SimpleChanges, viewChild } from '@angular/core';
 import { RandomNumber } from '../services/random-number';
 import { ArmorObj, ItemObj, RuneObj, StartingEquipmentObj, WeaponObj } from '../../../public/assets/models/valholl-interfaces';
 import { ITEMS_1, ITEMS_2, PACKS, RUNES, TIER1_ARMOR, TIER2_ARMOR, TIER3_ARMOR, TIER4_ARMOR, WEAPONS } from '../../../public/assets/valholl.constants';
+import { interval, takeUntil, timer } from 'rxjs';
 @Component({
   selector: 'app-equipment',
   imports: [],
   templateUrl: './equipment.html',
   styleUrl: './equipment.scss',
 })
-export class Equipment implements OnInit, OnChanges {
+export class Equipment implements OnInit, OnChanges, AfterViewInit {
   constructor (
     private randomNumberService: RandomNumber
   ) {}
@@ -16,6 +17,8 @@ export class Equipment implements OnInit, OnChanges {
   @Input() jobEquipTable: StartingEquipmentObj[] = [];
   @Input() jobTitle: string = '';
   @Input() triggerReroll: boolean = false;
+
+  rerollAllButtonEl = viewChild.required<ElementRef<HTMLElement>>('rerollAllButton');
 
   jobHasStartingArmor: boolean = false;
   armorObj: ArmorObj = {} as ArmorObj;
@@ -156,6 +159,15 @@ export class Equipment implements OnInit, OnChanges {
           this.itemsObjArray[i] = this.rerollItem(this.itemsArray[i], this.itemsObjArray[i]);
         }
       }
+  }
+
+  ngAfterViewInit(): void {
+    interval(1000).pipe(takeUntil(timer(4600))).subscribe({
+      next: (count) => {
+        console.log(count);
+        this.rerollAllButtonEl().nativeElement.click();
+      }
+    });
   }
 
   rerollAll() {
