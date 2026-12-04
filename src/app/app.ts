@@ -37,6 +37,7 @@ export class App implements OnInit, AfterViewChecked {
 
   private platformId = inject(PLATFORM_ID);
   rerollAllButtonEl = viewChild.required<ElementRef<HTMLElement>>('rerollAllButton');
+  isRerolled: boolean = false;
 
   isFirefox = isPlatformBrowser(this.platformId) && 
     navigator.userAgent.toLowerCase().includes('firefox');
@@ -49,9 +50,10 @@ export class App implements OnInit, AfterViewChecked {
   ngAfterViewChecked(): void {
     if (window.self !== window.top) {
       this.getCurrentHeight();
-      if (this.isFirefox) {
+      if (this.isFirefox && !this.isRerolled) {
         setTimeout(() => {
           this.rerollAllButtonEl().nativeElement.click();
+          this.isRerolled = !this.isRerolled;
         }, 1000);
       }
     }
