@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796404636635,
+  "timestamp": 1796404810778,
   "index": "/valholl/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,7 @@
       "urls": [
         "/valholl/favicon.ico",
         "/valholl/index.html",
-        "/valholl/main-KQRAQQRF.js",
+        "/valholl/main-EGTD546C.js",
         "/valholl/manifest.webmanifest",
         "/valholl/styles-V57DOIN6.css"
       ],
@@ -77,8 +77,8 @@
     "/valholl/icons/apple-touch-icon.png": "68d0dc8e6ddeafff8976330c032943c28ba05fc4",
     "/valholl/icons/favicon-16x16.png": "b7beca1609f601aedc6be77ff15ebd8409975892",
     "/valholl/icons/favicon-32x32.png": "0ab9aad7bca8bff50655cd724782053e48bdf4e7",
-    "/valholl/index.html": "e9240bd8a517571a30cd2819f687180c1628dcbb",
-    "/valholl/main-KQRAQQRF.js": "0b118525e17603482533236f46a3b865b19e8367",
+    "/valholl/index.html": "ebb1c2c81b62722394b54d7968d59f10a8085ca7",
+    "/valholl/main-EGTD546C.js": "429b359aec89d233f21b6e9d6cfdbccb3f1febd7",
     "/valholl/manifest.webmanifest": "8c3486121c5f68a5d4c75a4f4d88309fefe8fd93",
     "/valholl/media/Alegreya-WU5UNYNR.ttf": "92aba166a4ec4f651a40548bd9903e32f91e5d13",
     "/valholl/media/AncientRunes-KBSVL2DR.ttf": "bf42dc98cce1d0f9d4ecd40747b95b99168891c5",
