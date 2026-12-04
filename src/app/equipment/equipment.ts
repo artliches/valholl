@@ -1,8 +1,9 @@
-import { AfterViewInit, Component, ElementRef, Input, OnChanges, OnInit, SimpleChanges, viewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, Input, OnChanges, OnInit, PLATFORM_ID, SimpleChanges, viewChild } from '@angular/core';
 import { RandomNumber } from '../services/random-number';
 import { ArmorObj, ItemObj, RuneObj, StartingEquipmentObj, WeaponObj } from '../../../public/assets/models/valholl-interfaces';
 import { ITEMS_1, ITEMS_2, PACKS, RUNES, TIER1_ARMOR, TIER2_ARMOR, TIER3_ARMOR, TIER4_ARMOR, WEAPONS } from '../../../public/assets/valholl.constants';
 import { interval, takeUntil, timer } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
 @Component({
   selector: 'app-equipment',
   imports: [],
@@ -17,8 +18,11 @@ export class Equipment implements OnInit, OnChanges, AfterViewInit {
   @Input() jobEquipTable: StartingEquipmentObj[] = [];
   @Input() jobTitle: string = '';
   @Input() triggerReroll: boolean = false;
-
+  
+  private platformId = inject(PLATFORM_ID);
   rerollAllButtonEl = viewChild.required<ElementRef<HTMLElement>>('rerollAllButton');
+  isFirefox = isPlatformBrowser(this.platformId) && 
+    navigator.userAgent.toLowerCase().includes('firefox');
 
   jobHasStartingArmor: boolean = false;
   armorObj: ArmorObj = {} as ArmorObj;
@@ -162,12 +166,14 @@ export class Equipment implements OnInit, OnChanges, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    interval(1000).pipe(takeUntil(timer(4600))).subscribe({
-      next: (count) => {
-        console.log(count);
-        this.rerollAllButtonEl().nativeElement.click();
-      }
-    });
+    if (this.isFirefox) {
+      interval(1000).pipe(takeUntil(timer(4600))).subscribe({
+        next: (count) => {
+          console.log(count);
+          this.rerollAllButtonEl().nativeElement.click();
+        }
+      });
+    }
   }
 
   rerollAll() {

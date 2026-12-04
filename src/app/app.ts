@@ -7,7 +7,6 @@ import { Equipment } from "./equipment/equipment";
 import { RandomNumber } from './services/random-number';
 import { Intro } from './intro/intro';
 import { isPlatformBrowser } from '@angular/common';
-import { interval, takeUntil, timer } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -15,9 +14,8 @@ import { interval, takeUntil, timer } from 'rxjs';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App implements OnInit, AfterViewChecked, AfterViewInit {
+export class App implements OnInit, AfterViewChecked {
   constructor (
-    private elementRef: ElementRef,
     private randomNumberService: RandomNumber
   ) {}
   triggerReroll: boolean = false;
@@ -36,12 +34,8 @@ export class App implements OnInit, AfterViewChecked, AfterViewInit {
   rerollText: string = '';
   currentHeight: number = 0;
 
-  private platformId = inject(PLATFORM_ID);
   rerollAllButtonEl = viewChild.required<ElementRef<HTMLElement>>('rerollAllButton');
   isRerolled: boolean = false;
-
-  isFirefox = isPlatformBrowser(this.platformId) && 
-    navigator.userAgent.toLowerCase().includes('firefox');
 
   ngOnInit(): void {
       this.rerollTexts = this.randomNumberService.shuffle(this.rerollTexts);
@@ -51,22 +45,7 @@ export class App implements OnInit, AfterViewChecked, AfterViewInit {
   ngAfterViewChecked(): void {
     if (window.self !== window.top) {
       this.getCurrentHeight();
-      // if (this.isFirefox && !this.isRerolled) {
-      //   setTimeout(() => {
-      //       this.rerollAllButtonEl().nativeElement.click();
-      //       this.isRerolled = !this.isRerolled;
-      //   }, 4600);
-      // }
     }
-  }
-
-  ngAfterViewInit(): void {
-            //         interval(1000).pipe(takeUntil(timer(4600))).subscribe({
-            //   next: (count) => {
-            //     console.log(count);
-            //     this.rerollAllButtonEl().nativeElement.click();
-            //   }
-            // });
   }
 
   getNewJob(currJob: JobObj) {
@@ -88,7 +67,6 @@ export class App implements OnInit, AfterViewChecked, AfterViewInit {
     const zerkElement = document.getElementById('zerk-layout');
     zerkElement!.style.height = 'auto';
     this.currentHeight = zerkElement?.scrollHeight ? zerkElement.scrollHeight : this.currentHeight;
-    console.log(this.currentHeight);
 
     window.parent.postMessage({
       height: this.currentHeight,
