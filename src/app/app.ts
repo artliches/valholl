@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, ElementRef, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, inject, OnInit, PLATFORM_ID, viewChild } from '@angular/core';
 import { Names } from "./names/names";
 import { Abilities } from "./abilities/abilities";
 import { Job } from "./job/job";
@@ -36,6 +36,7 @@ export class App implements OnInit, AfterViewChecked {
   currentHeight: number = 0;
 
   private platformId = inject(PLATFORM_ID);
+  rerollAllButtonEl = viewChild.required<ElementRef<HTMLElement>>('rerollAllButton');
 
   isFirefox = isPlatformBrowser(this.platformId) && 
     navigator.userAgent.toLowerCase().includes('firefox');
@@ -48,13 +49,14 @@ export class App implements OnInit, AfterViewChecked {
   ngAfterViewChecked(): void {
     if (window.self !== window.top) {
       this.getCurrentHeight();
-      if (this.isFirefox) {
-        setTimeout(() => {
-          console.log('isFirefox');
-          this.getCurrentHeight();
-        }, 2000);
-        }
+
     }
+          if (this.isFirefox) {
+          setTimeout(() => {
+            console.log('isFirefox');
+            this.rerollAllButtonEl().nativeElement.click();
+          }, 2000);
+      }
   }
 
   getNewJob(currJob: JobObj) {
