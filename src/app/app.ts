@@ -54,7 +54,7 @@ export class App implements OnInit, AfterViewChecked {
         setTimeout(() => {
           this.rerollAllButtonEl().nativeElement.click();
           this.isRerolled = !this.isRerolled;
-        }, 4500);
+        }, 4600);
       }
     }
   }
