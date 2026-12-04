@@ -49,14 +49,12 @@ export class App implements OnInit, AfterViewChecked {
   ngAfterViewChecked(): void {
     if (window.self !== window.top) {
       this.getCurrentHeight();
-
-    }
-          if (this.isFirefox) {
-          setTimeout(() => {
-            console.log('isFirefox');
-            this.rerollAllButtonEl().nativeElement.click();
-          }, 2000);
+      if (this.isFirefox) {
+        setTimeout(() => {
+          this.rerollAllButtonEl().nativeElement.click();
+        }, 1000);
       }
+    }
   }
 
   getNewJob(currJob: JobObj) {
